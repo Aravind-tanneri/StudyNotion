@@ -18,6 +18,48 @@ The platform is built using the MERN stack:
 * **Cloud Media Management:** Integration with Cloudinary to store and manage all media content, including images and videos.
 * **Markdown Formatting:** Course content is stored and rendered using Markdown for easier display.
 
+## 🏗️ Architecture
+
+```mermaid
+flowchart TB
+    User(["Student / Instructor / Admin"])
+
+    subgraph Frontend["Frontend (React + Vite + Tailwind CSS)"]
+        UI["Pages & Components"]
+        Redux["Redux Toolkit Store (auth, profile, cart, course, viewCourse)"]
+        Services["API Operations & Axios Connector"]
+        RzpCheckout["Razorpay Checkout SDK"]
+        UI <--> Redux
+        UI --> Services
+        Services --> RzpCheckout
+    end
+
+    subgraph Backend["Backend (Node.js + Express)"]
+        Gateway["Express App (CORS, Cookie Parser, File Upload)"]
+        Routes["API Routes (/api/auth, /api/course, /api/payment, /api/profile)"]
+        AuthMW["JWT Auth & RBAC Middleware"]
+        Controllers["Controllers (Auth, Course, Section, Subsection, Category, Payments, Profile, RatingAndReview)"]
+        Models["Mongoose Models (User, Profile, Course, Section, SubSection, CourseProgress, OTP, RatingAndReview, Tag)"]
+
+        Gateway --> Routes --> AuthMW --> Controllers --> Models
+    end
+
+    subgraph External["Database & External Services"]
+        MongoDB[("MongoDB")]
+        Cloudinary["Cloudinary (Images & Videos)"]
+        RazorpayAPI["Razorpay API (Orders & Verification)"]
+        SMTP["SMTP / Nodemailer (OTP & Receipts)"]
+    end
+
+    User --> UI
+    Services -- "REST API (HTTPS / JSON)" --> Gateway
+    RzpCheckout -- "Payment Modal & Signature" --> RazorpayAPI
+    Models --> MongoDB
+    Controllers --> Cloudinary
+    Controllers --> RazorpayAPI
+    Controllers --> SMTP
+```
+
 ## 🌍 Deployment Infrastructure
 * **Front-end:** Vercel.
 * **Back-end:** Render.
