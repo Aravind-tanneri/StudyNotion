@@ -36,6 +36,7 @@ export function updateDisplayPicture(token, formData) {
       // Update LocalStorage so it survives a page refresh
       localStorage.setItem("user", JSON.stringify(response.data.data))
     } catch (error) {
+      console.error("Could not update display picture:", error)
       toast.error("Could Not Update Display Picture")
     }
     toast.dismiss(toastId)
@@ -70,6 +71,7 @@ export function updateProfile(token, formData) {
       )
       toast.success("Profile Updated Successfully")
     } catch (error) {
+      console.error("Could not update profile:", error)
       toast.error("Could Not Update Profile")
     }
     toast.dismiss(toastId)
@@ -111,6 +113,7 @@ export function deleteProfile(token, navigate) {
       // If the account is gone, we must log the user out and wipe their local storage!
       dispatch(logout(navigate))
     } catch (error) {
+      console.error("Could not delete profile:", error)
       toast.error("Could Not Delete Profile")
     }
     toast.dismiss(toastId)

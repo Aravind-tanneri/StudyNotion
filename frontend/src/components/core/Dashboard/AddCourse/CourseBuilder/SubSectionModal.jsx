@@ -31,7 +31,7 @@ const getVideoDuration = (file) => {
         URL.revokeObjectURL(url)
         resolve("00:00")
       }
-    } catch (e) {
+    } catch {
       resolve("00:00")
     }
   })

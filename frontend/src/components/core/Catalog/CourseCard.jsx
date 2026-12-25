@@ -5,7 +5,7 @@ import { getAverageRating, getRatingCount } from "../../../utils/ratings"
 import fallbackImg from "../../../assets/Images/login.jpg"
 
 // Fallback logic
-const getValidThumbnail = (url, courseName) => {
+const getValidThumbnail = (url) => {
   if (!url) return fallbackImg;
   // Replace dead DSA link
   if (url.includes("1515879218367")) return "https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=800&q=80"; 
@@ -14,7 +14,7 @@ const getValidThumbnail = (url, courseName) => {
   return url;
 }
 
-const CourseCard = ({ course, Height, purchased }) => {
+const CourseCard = ({ course, purchased }) => {
   const instructorName =
     course?.instructor?.name ||
     `${course?.instructor?.firstName || ""} ${course?.instructor?.lastName || ""}`.trim() ||

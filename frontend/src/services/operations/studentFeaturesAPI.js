@@ -77,9 +77,11 @@ export async function buyCourse(token, courses, userDetails, navigate, dispatch)
     paymentObject.open()
     
     paymentObject.on("payment.failed", function (response) {
+      console.error("Payment failed:", response?.error)
       toast.error("Oops, payment failed")
     })
   } catch (error) {
+    console.error("Could not make payment:", error)
     toast.error("Could not make Payment")
   }
   toast.dismiss(toastId)
@@ -101,6 +103,7 @@ async function sendPaymentSuccessEmail(response, amount, token) {
       }
     )
   } catch (error) {
+    console.error("Could not send payment success email:", error)
   }
 }
 
@@ -126,6 +129,7 @@ async function verifyPayment(bodyData, token, navigate, dispatch) {
     navigate("/dashboard/enrolled-courses")
     
   } catch (error) {
+    console.error("Could not verify payment:", error)
     toast.error("Could not verify Payment")
   }
   toast.dismiss(toastId)

@@ -24,6 +24,7 @@ export default function UpdatePassword() {
     try {
       dispatch(changePassword(token, data))
     } catch (error) {
+      console.error("Could not change password:", error)
     }
   }
 

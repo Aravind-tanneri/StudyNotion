@@ -35,6 +35,7 @@ export default function Navbar() {
         // We store the fetched categories in our local state
         setSubLinks(res.data.data)
       } catch (error) {
+        console.error("Could not fetch categories:", error)
       }
       setLoading(false)
     }

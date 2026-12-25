@@ -1,38 +1,38 @@
-import React from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import React, { Suspense, lazy } from 'react'
+import { Routes, Route, useLocation, Navigate } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
 import Navbar from './components/common/Navbar'
 import Home from './pages/Home'
-import Login from './pages/Login'
-import Signup from './pages/Signup'
-import VerifyEmail from './pages/VerifyEmail'
-import Dashboard from './pages/Dashboard'
-import MyProfile from './components/core/Dashboard/MyProfile'
 import PrivateRoute from './components/core/Auth/PrivateRoute'
-import { Navigate } from 'react-router-dom'
-import Settings from './components/core/Dashboard/Settings/index'
-import AddCourse from './components/core/Dashboard/AddCourse'
-import MyCourses from './components/core/Dashboard/MyCourses'
-import EnrolledCourses from './components/core/Dashboard/EnrolledCourses'
 import { ACCOUNT_TYPE } from "./utils/constants";
-import CourseDetails from "./pages/CourseDetails"
-import EditCourse from "./components/core/Dashboard/EditCourse"
-import ViewCourse from "./pages/ViewCourse"
-import VideoDetails from "./components/core/ViewCourse/VideoDetails"
-import CourseLauncher from "./components/core/ViewCourse/CourseLauncher"
-import Instructor from "./components/core/Dashboard/Instructor"
 import { useSelector } from 'react-redux'
 import Footer from "./components/common/Footer"
-import About from "./pages/About"
-import Contact from './pages/Contact'
 import TopPromoBanner from './components/common/TopPromoBanner'
-import ForgotPassword from './pages/ForgotPassword'
-import UpdatePassword from "./pages/UpdatePassword"
-import Cart from "./components/core/Dashboard/Cart"
-import Checkout from "./components/core/Dashboard/Checkout"
-import PurchaseHistory from "./components/core/Dashboard/PurchaseHistory"
-import DashboardCoursesRedirect from "./components/core/Dashboard/DashboardCoursesRedirect"
-import Catalog from './pages/Catalog'
+
+const Login = lazy(() => import('./pages/Login'))
+const Signup = lazy(() => import('./pages/Signup'))
+const VerifyEmail = lazy(() => import('./pages/VerifyEmail'))
+const Dashboard = lazy(() => import('./pages/Dashboard'))
+const MyProfile = lazy(() => import('./components/core/Dashboard/MyProfile'))
+const Settings = lazy(() => import('./components/core/Dashboard/Settings/index'))
+const AddCourse = lazy(() => import('./components/core/Dashboard/AddCourse'))
+const MyCourses = lazy(() => import('./components/core/Dashboard/MyCourses'))
+const EnrolledCourses = lazy(() => import('./components/core/Dashboard/EnrolledCourses'))
+const CourseDetails = lazy(() => import("./pages/CourseDetails"))
+const EditCourse = lazy(() => import("./components/core/Dashboard/EditCourse"))
+const ViewCourse = lazy(() => import("./pages/ViewCourse"))
+const VideoDetails = lazy(() => import("./components/core/ViewCourse/VideoDetails"))
+const CourseLauncher = lazy(() => import("./components/core/ViewCourse/CourseLauncher"))
+const Instructor = lazy(() => import("./components/core/Dashboard/Instructor"))
+const About = lazy(() => import("./pages/About"))
+const Contact = lazy(() => import('./pages/Contact'))
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword'))
+const UpdatePassword = lazy(() => import("./pages/UpdatePassword"))
+const Cart = lazy(() => import("./components/core/Dashboard/Cart"))
+const Checkout = lazy(() => import("./components/core/Dashboard/Checkout"))
+const PurchaseHistory = lazy(() => import("./components/core/Dashboard/PurchaseHistory"))
+const DashboardCoursesRedirect = lazy(() => import("./components/core/Dashboard/DashboardCoursesRedirect"))
+const Catalog = lazy(() => import('./pages/Catalog'))
 
 
 const App = () => {
@@ -48,6 +48,13 @@ const App = () => {
       </header>
 
       <main className={`flex-1 ${promoHidden ? "" : "pt-[5.75rem]"}`}>
+        <Suspense
+          fallback={
+            <div className="grid min-h-[calc(100vh-3.5rem)] place-items-center">
+              <div className="spinner"></div>
+            </div>
+          }
+        >
         <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
@@ -99,6 +106,7 @@ const App = () => {
           ) : null}
         </Route>
       </Routes>
+        </Suspense>
       </main>
 
       <Footer/>

@@ -10,7 +10,7 @@ const ContactForm = ({ heading, subHeading }) => {
     formState: { errors, isSubmitting },
   } = useForm()
 
-  const onSubmit = async (data) => {
+  const onSubmit = async () => {
     // Simulate a short delay like a real API call
     await new Promise((resolve) => setTimeout(resolve, 800))
     toast.success("Message sent! We'll get back to you soon.")

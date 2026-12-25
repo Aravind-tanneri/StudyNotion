@@ -31,6 +31,7 @@ const Catalog = () => {
           const enrolled = await getUserEnrolledCourses(token)
           setPurchasedIds(new Set(enrolled.map((c) => c._id)))
         } catch (error) {
+          console.error("Could not fetch enrolled courses:", error)
         }
       }
       getEnrolled()
@@ -50,6 +51,7 @@ const Catalog = () => {
         
         setCategoryId(category_id)
       } catch (error) {
+        console.error("Could not fetch categories:", error)
       }
     }
     getCategories()
@@ -63,6 +65,7 @@ const Catalog = () => {
           const res = await getCategoryPageDetails(categoryId)
           setCatalogPageData(res)
         } catch (error) {
+          console.error("Could not fetch category details:", error)
         }
       }
       getCategoryDetails()

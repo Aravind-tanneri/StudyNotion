@@ -38,6 +38,7 @@ export default function CourseDetails() {
                     const enrolled = await getUserEnrolledCourses(token)
                     setEnrolledIds(new Set(enrolled.map((c) => c._id)))
                 } catch (error) {
+                    console.error("Could not fetch enrolled courses:", error)
                 }
             }
             getEnrolled()
@@ -53,6 +54,7 @@ export default function CourseDetails() {
                 const res = await fetchCourseDetails(courseId)
                 setCourseData(res?.data?.courseDetails)
             } catch (error) {
+                console.error("Could not fetch course details:", error)
             }
         }
         getCourseSpecificDetails()

@@ -24,6 +24,7 @@ export function sendOtp(email, navigate) {
       toast.success("OTP Sent Successfully")
       navigate("/verify-email")
     } catch (error) {
+      console.error("Could not send OTP:", error)
       toast.error("Could Not Send OTP")
     }
     dispatch(setLoading(false))
@@ -47,6 +48,7 @@ export function signUp(accountType, name, email, password, confirmPassword, cont
       toast.success("Signup Successful")
       navigate("/login")
     } catch (error) {
+      console.error("Signup failed:", error)
       toast.error("Signup Failed")
       navigate("/signup")
     }
@@ -82,6 +84,7 @@ export function login(email, password, navigate) {
       navigate("/dashboard/my-profile")
       
     } catch (error) {
+      console.error("Login failed:", error)
       toast.error("Login Failed")
     }
     

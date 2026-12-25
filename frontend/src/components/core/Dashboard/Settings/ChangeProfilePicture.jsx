@@ -59,6 +59,7 @@ export default function ChangeProfilePicture() {
       // Simulating loading for now until we build the API
       setTimeout(() => setLoading(false), 1000)
     } catch (error) {
+      console.error("Could not update profile picture:", error)
       setLoading(false)
     }
   }

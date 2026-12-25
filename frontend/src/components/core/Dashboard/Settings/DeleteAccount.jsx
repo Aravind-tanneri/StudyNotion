@@ -12,6 +12,7 @@ export default function DeleteAccount() {
     try {
       dispatch(deleteProfile(token, navigate))
     } catch (error) {
+      console.error("Could not delete account:", error)
     }
   }
 

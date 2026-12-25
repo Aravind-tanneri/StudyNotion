@@ -31,6 +31,7 @@ export default function EditProfile() {
     try {
       dispatch(updateProfile(token, data))
     } catch (error) {
+      console.error("Could not update profile:", error)
     }
   }
 

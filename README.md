@@ -66,6 +66,57 @@ flowchart TB
 * **Database:** MongoDB Atlas.
 * **Media Storage:** Cloudinary.
 
+## 🛠️ Local Setup & Running
+
+### Prerequisites
+- Node.js 18+ and npm
+- A MongoDB database (local or MongoDB Atlas)
+- Cloudinary, Razorpay (test mode), and SMTP credentials
+
+### 1. Backend Setup
+```bash
+cd server
+npm install
+cp .env.example .env
+# Fill in MONGODB_URL, JWT_SECRET, Cloudinary, SMTP, and Razorpay keys in server/.env
+```
+
+Optional — seed sample categories, courses, and demo accounts (`Student`, `Instructor`, `Admin`):
+```bash
+node scripts/seed.js
+```
+
+Start the backend server:
+```bash
+npm run dev
+```
+
+### 2. Frontend Setup
+```bash
+cd frontend
+npm install
+cp .env.example .env
+# Fill in VITE_APP_BASE_URL and VITE_RAZORPAY_KEY in frontend/.env
+npm run dev
+```
+
+The frontend runs at `http://localhost:5173` and connects to the backend at `http://localhost:4000/api`.
+
+## 🧪 Testing & Verification
+```bash
+# Backend unit tests
+cd server
+npm test
+
+# Frontend lint & production build
+cd frontend
+npm run lint
+npm run build
+```
+
+## 🎬 Demo Preview
+A 3-minute narrated product walkthrough (covering Home, Login/RBAC, Catalog & Razorpay checkout, Student video player, Instructor analytics, and Admin governance) is available in [artifacts/product-demo/product-demo.mp4](artifacts/product-demo/product-demo.mp4) with [thumbnail.png](artifacts/product-demo/thumbnail.png).
+
 ## 🔮 Future Enhancements
 * **Gamification:** Adding badges, points, and leaderboards to increase user engagement.
 * **Personalized Learning Paths:** Creating tailored paths based on student interests.

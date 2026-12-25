@@ -34,6 +34,7 @@ export default function EnrolledCourses() {
       const response = await getUserEnrolledCourses(token)
       setEnrolledCourses(response)
     } catch (error) {
+      console.error("Could not fetch enrolled courses:", error)
     }
   }
 

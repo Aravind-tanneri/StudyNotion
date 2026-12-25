@@ -46,6 +46,7 @@ export default function CourseReviewModal({ setReviewModal }) {
       // Close the modal after submitting
       setReviewModal(false)
     } catch (error) {
+      console.error("Could not submit review:", error)
     }
   }
 

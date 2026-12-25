@@ -20,6 +20,7 @@ export async function getUserEnrolledCourses(token) {
     }
     result = response.data.data
   } catch (error) {
+    console.error("Could not get enrolled courses:", error)
     toast.error("Could Not Get Enrolled Courses")
   }
   toast.dismiss(toastId)
@@ -42,6 +43,7 @@ export async function getInstructorData(token) {
     // We assign our calculated course data array to our result variable
     result = response?.data?.courses
   } catch (error) {
+    console.error("Could not get instructor data:", error)
     toast.error("Could not Get Instructor Data")
   }
   toast.dismiss(toastId)
