@@ -1,4 +1,8 @@
+
+
 # StudyNotion - An Ed-Tech Platform
+
+https://github.com/user-attachments/assets/ad976d55-4039-4582-9642-f9587deab58c
 
 **Live Demo:** [StudyNotion](https://study-notion-frontend-gamma-red.vercel.app)
 
